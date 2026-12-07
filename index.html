@@ -121,6 +121,14 @@ ol.steps li.done .st{text-decoration:line-through;color:var(--muted)}
 .confirm{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-left:7px;vertical-align:2px;background:var(--warn-soft);color:var(--warn)}
 .sd{font-size:13px;color:var(--body);line-height:1.55}
 .sl{display:inline-block;margin-top:6px;font-size:12.5px;background:var(--accent-soft);padding:5px 11px;border-radius:7px;font-weight:600}
+/* someone else has to act */
+.needs{margin-top:7px;font-size:13px;line-height:1.5;background:#FFF8E8;border-left:3px solid #D8A33C;
+  border-radius:0 8px 8px 0;padding:7px 11px;color:#6B4F13}
+.needs .sig{font-style:normal;margin-right:5px}
+.needs b i,.needs i b{font-weight:800;font-style:italic;color:#5A3F08}
+ol.steps li.done .needs{opacity:.5}
+.whobox ul{margin:7px 0 0;padding-left:20px;font-size:13px;line-height:1.6}
+.whobox li b i{font-weight:800;font-style:italic}
 
 /* disclosure */
 details.disc{border:1.5px solid var(--line);border-radius:11px;margin-bottom:14px;background:#fff;overflow:hidden}
@@ -376,7 +384,29 @@ function stepHTML(s,i){
   const mark=s.c==='x'?'<span class="confirm">Confirm</span>'
     :`<span class="dot ${s.c}" title="${TAGTEXT[s.c]}"></span>`;
   const title=s.c==='x'?`${s.t}${mark}`:`${mark}${s.t}`;
-  return `<li class="${done}" data-i="${i}"><span class="st">${title}</span><div class="sd">${s.d}</div>${link}</li>`;
+  const needs = s.needs
+    ? `<div class="needs"><span class="sig">✍️</span><b><i>You cannot finish this one alone — ${s.needs.who} has to act: ${s.needs.what}.</i></b></div>`
+    : '';
+  return `<li class="${done}" data-i="${i}"><span class="st">${title}</span><div class="sd">${s.d}</div>${link}${needs}</li>`;
+}
+
+/* Who else this route depends on, gathered up so the asks can go out together. */
+function whoIsNeeded(steps){
+  const m = new Map();
+  steps.forEach(s=>{ if(s.needs) m.set(s.needs.who, (m.get(s.needs.who)||0)+1); });
+  return m;
+}
+function whoBox(plan){
+  const m = new Map();
+  [...whoIsNeeded(PREREQS), ...whoIsNeeded(plan)].forEach(([k,v])=> m.set(k, (m.get(k)||0)+v));
+  if(!m.size) return '';
+  let h = `<div class="callout whobox"><b>✍️ This route needs other people</b>
+    Line these asks up early — waiting on a signature or an attestation is the usual reason an application sits still.<ul>`;
+  [...m.entries()].sort((a,b)=>b[1]-a[1]).forEach(([who,n])=>{
+    const note = who===PEOPLE.ao ? ` <span style="opacity:.75">(${PEOPLE_NOTE.ao})</span>` : '';
+    h += `<li><b><i>${who}</i></b>${note} — ${n} step${n===1?'':'s'}</li>`;
+  });
+  return h + `</ul></div>`;
 }
 function renderResult(){
   const r=document.getElementById('result');
@@ -411,6 +441,8 @@ function renderResult(){
     html+=`<ul class="xtra">`; TELEHEALTH.extras.forEach(x=>html+=`<li>${x}</li>`); html+=`</ul></div></details>`;
   }
 
+  html+=whoBox(plan);
+
   html+=`<details class="disc"><summary>Before you start<span class="cnt">${PREREQS.length} items — same every time</span></summary><div class="discbd"><ol class="steps">`;
   PREREQS.forEach((s,i)=>html+=stepHTML(s,'p'+i));
   html+=`</ol></div></details>`;
@@ -429,6 +461,7 @@ function renderResult(){
     <span><span class="dot v"></span>Checked against the payer's own site or CMS</span>
     <span><span class="dot t"></span>From the team's own walkthroughs</span>
     <span><span class="confirm">Confirm</span>Check with the payer before relying on it</span>
+    <span>✍️ Needs someone else to act</span>
   </div>`;
 
   document.getElementById('rbody').innerHTML=html;
@@ -471,10 +504,24 @@ function planText(){
     L.push('','### Also worth knowing','');
     TELEHEALTH.extras.forEach(x=>L.push(`- ${plain(x)}`));
   }
+  const planSteps = buildPlan(sel.state,sel.payer,sel.track);
+  const who = new Map();
+  [...whoIsNeeded(PREREQS), ...whoIsNeeded(planSteps)].forEach(([k,v])=>who.set(k,(who.get(k)||0)+v));
+  if (who.size){
+    L.push('', '## This route needs other people','');
+    [...who.entries()].sort((a,b)=>b[1]-a[1]).forEach(([w,n])=>L.push(`- ${w} — ${n} step${n===1?'':'s'}`));
+    L.push('', 'Line these asks up early; waiting on a signature is the usual reason an application sits still.');
+  }
+  const line = (s,i,pre)=>{
+    L.push(`- [${doneSet.has(pre+i)?'x':' '}] ${pre==='m'?(i+1)+'. ':''}${plain(s.t)}  [${TAGTEXT[s.c]}]`);
+    L.push(`      ${plain(s.d)}`);
+    if(s.needs) L.push(`      >> NEEDS ${s.needs.who.toUpperCase()}: ${plain(s.needs.what)}`);
+    if(s.link) L.push(`      ${s.linkLabel}: ${s.link}`);
+  };
   L.push('','## Before you start','');
-  PREREQS.forEach((s,i)=>{ L.push(`- [${doneSet.has('p'+i)?'x':' '}] ${plain(s.t)}  [${TAGTEXT[s.c]}]`); L.push(`      ${plain(s.d)}`); if(s.link) L.push(`      ${s.linkLabel}: ${s.link}`); });
+  PREREQS.forEach((s,i)=>line(s,i,'p'));
   L.push('','## The route','');
-  buildPlan(sel.state,sel.payer,sel.track).forEach((s,i)=>{ L.push(`- [${doneSet.has('m'+i)?'x':' '}] ${i+1}. ${plain(s.t)}  [${TAGTEXT[s.c]}]`); L.push(`      ${plain(s.d)}`); if(s.link) L.push(`      ${s.linkLabel}: ${s.link}`); });
+  planSteps.forEach((s,i)=>line(s,i,'m'));
   L.push('',`Generated ${new Date().toLocaleDateString()} · Credentialing Hub`);
   return L.join('\n');
 }

@@ -67,6 +67,32 @@ this repo. That also means:
 - Keep it to names, NPIs (which are public, from the NPPES registry) and status.
   No patient data, no SSNs, no credentials.
 
+## Who else has to act
+
+Credentialing stalls on other people far more often than on paperwork. Any step
+you cannot finish on your own is flagged with a signature mark:
+
+> ✍️ ***You cannot finish this one alone — the clinician has to act: they must
+> ACCEPT the connection request — nothing downstream works until they do.***
+
+Each route also opens with a summary of everyone it depends on and how many
+steps each of them blocks, so the asks can go out together rather than one at a
+time. The people are:
+
+| Who | Typical asks |
+|---|---|
+| **The clinician** | CAQH attestation, accepting the CMS I&A connection, DEA certificate, CV, licence copy, e-signing as practitioner |
+| **The Authorized Official** | The PC's owner or a delegated official — signs the CMS-855B, the CMS-460, and e-signs the reassignment |
+| **Whoever signs for the entity** | The W-9 and the payer contracts coming back for signature |
+| **Whoever holds the policy or bank details** | Malpractice certificate, and the bank details for the CMS-588 EFT |
+| **An Availity administrator** | Granting the Provider Enrollment role — without it the menu item is simply invisible |
+
+One worth noticing: if a virtual-only group lists a clinician's **home address**
+as its Medicare practice location, that needs the clinician's agreement first.
+It is their home.
+
+The flags carry into the exports as `>> NEEDS THE CLINICIAN: ...` lines.
+
 ## Confidence tags
 
 Every step carries a tag so you know how much weight to put on it:
