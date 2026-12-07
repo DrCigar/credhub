@@ -14,22 +14,19 @@
   --accent:#1B6B5A; --accent-soft:#E7F2EF;
   --warn:#B4541A; --warn-soft:#FDF1E7;
   --stop:#A32A20; --stop-soft:#FBEBE9;
-  --ok:#1B6B5A;
+  --vid:#5B3FA8; --vid-soft:#EDE9F7;
   --r:14px; --sh:0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--body); background:var(--soft); font-weight:300;
-  -webkit-font-smoothing:antialiased; line-height:1.55;
-}
-h1,h2,h3,h4{color:var(--ink); font-weight:700; line-height:1.2; margin:0}
-a{color:var(--accent); text-decoration:none; font-weight:500}
+body{font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--body);background:var(--soft);font-weight:300;-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3,h4{color:var(--ink);font-weight:700;line-height:1.2;margin:0}
+a{color:var(--accent);text-decoration:none;font-weight:500}
 a:hover{text-decoration:underline}
 button{font-family:inherit}
 
-/* ---------- gate ---------- */
+/* gate */
 #gate{position:fixed;inset:0;z-index:999;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate .box{background:#fff;border-radius:var(--r);padding:38px 34px;max-width:390px;width:100%;box-shadow:var(--sh);border-left:5px solid var(--accent)}
 #gate h2{font-size:23px;margin-bottom:6px}
@@ -40,114 +37,123 @@ button{font-family:inherit}
 #gate button:hover{background:var(--accent)}
 #gateErr{color:var(--stop);font-size:13.5px;margin-top:10px;min-height:19px;font-weight:500}
 
-/* ---------- shell ---------- */
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px 90px}
-header.top{background:var(--ink);color:#fff;padding:30px 0 28px;margin-bottom:26px}
+/* shell */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+header.top{background:var(--ink);color:#fff;padding:28px 0 26px;margin-bottom:24px}
 header.top .wrap{padding-bottom:0}
 .brandrow{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
-header.top h1{color:#fff;font-size:27px;letter-spacing:-.4px}
-header.top .sub{color:#B9B9B9;font-size:14.5px;margin-top:7px;max-width:720px}
+header.top h1{color:#fff;font-size:26px;letter-spacing:-.4px}
+header.top .sub{color:#B9B9B9;font-size:14.5px;margin-top:6px;max-width:700px}
 .pill{display:inline-block;background:rgba(255,255,255,.13);color:#fff;border-radius:99px;padding:4px 11px;font-size:11.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
 
-/* ---------- steps ---------- */
-.stepblock{background:#fff;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:20px;overflow:hidden}
-.stepblock>.hd{display:flex;align-items:center;gap:12px;padding:17px 22px;border-bottom:1px solid var(--line);background:#fff}
-.stepnum{flex:0 0 auto;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:700}
-.stepblock h2{font-size:17px}
-.stepblock .hdnote{margin-left:auto;font-size:13px;color:var(--muted)}
-.bd{padding:20px 22px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:18px;overflow:hidden}
+.card>.hd{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.stepnum{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.card h2{font-size:17px}
+.hdnote{margin-left:auto;font-size:13px;color:var(--muted)}
+.bd{padding:19px 22px}
 
-/* ---------- state grid ---------- */
-.searchrow{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}
-.searchrow input{flex:1;min-width:210px;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14.5px;font-family:inherit;outline:none}
+/* state grid */
+.searchrow{display:flex;gap:10px;margin-bottom:14px}
+.searchrow input{flex:1;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14.5px;font-family:inherit;outline:none}
 .searchrow input:focus{border-color:var(--accent)}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
-.scard{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 8px 9px;text-align:center;cursor:pointer;transition:.13s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.scard{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 6px 8px;text-align:center;cursor:pointer;transition:.13s;display:flex;flex-direction:column;align-items:center;gap:2px}
 .scard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.08)}
 .scard.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.scard .emo{font-size:25px;line-height:1.1}
-.scard .ab{font-weight:800;font-size:13.5px;color:var(--ink);letter-spacing:.5px}
-.scard .nm{font-size:10.5px;color:var(--muted);line-height:1.25}
-.scard .flag{font-size:12px;line-height:1}
+.scard .emo{font-size:23px;line-height:1.1}
+.scard .ab{font-weight:800;font-size:13px;color:var(--ink);letter-spacing:.5px}
+.scard .nm{font-size:10px;color:var(--muted);line-height:1.25}
 
-/* ---------- payer tiles ---------- */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.pcard{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:16px;cursor:pointer;transition:.13s;text-align:left;display:flex;flex-direction:column;gap:9px}
-.pcard:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.09)}
+/* facts strip */
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fact{background:var(--soft2);border-radius:9px;padding:8px 12px;font-size:12.5px;line-height:1.3}
+.fact b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-bottom:1px}
+.fact span{color:var(--ink);font-weight:600}
+
+/* payer board — the quick-reference view */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px}
+.pcard{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px;cursor:pointer;transition:.13s;text-align:left;display:flex;flex-direction:column;gap:8px;position:relative}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.09);border-color:var(--accent)}
 .pcard.on{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft);border-color:var(--accent)}
-.logo{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;letter-spacing:.5px}
-.pcard .pn{font-weight:700;color:var(--ink);font-size:15px;line-height:1.25}
-.pcard .pr{font-size:12.5px;color:var(--muted);line-height:1.35}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px}
+.pcard .pn{font-weight:700;color:var(--ink);font-size:14.5px;line-height:1.2}
+.goto{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
+.where{font-weight:700;color:var(--accent);font-size:14px;line-height:1.3}
+.wsub{font-size:12px;color:var(--muted);line-height:1.35}
+.flagdot{position:absolute;top:12px;right:12px;font-size:14px}
 
-/* ---------- track ---------- */
-.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.tcard{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:15px 17px;cursor:pointer;transition:.13s}
-.tcard:hover{border-color:var(--accent)}
-.tcard.on{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft);border-color:var(--accent)}
-.tcard .tt{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:4px}
-.tcard .td{font-size:13px;color:var(--muted);line-height:1.45}
+/* track toggle */
+.toggle{display:inline-flex;background:var(--soft2);border-radius:10px;padding:3px;gap:3px;margin-bottom:16px}
+.toggle button{border:0;background:transparent;padding:8px 15px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
-/* ---------- result ---------- */
-#result{display:none}
-.ctx{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
-.chip{background:var(--soft2);border-radius:9px;padding:9px 13px;font-size:13px;line-height:1.3}
-.chip b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
-.chip span{color:var(--ink);font-weight:600}
-
-.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:13px 16px;border-radius:0 10px 10px 0;margin-bottom:16px;font-size:13.5px}
+/* callouts */
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 15px;border-radius:0 10px 10px 0;margin-bottom:14px;font-size:13.5px}
 .callout.stop{border-color:var(--stop);background:var(--stop-soft)}
 .callout.info{border-color:var(--accent);background:var(--accent-soft)}
 .callout b{color:var(--ink);display:block;margin-bottom:3px;font-weight:700}
 
+/* diagram */
+.dgfig{margin:0 0 18px;padding:16px 14px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+svg.dg{display:block;width:100%;max-width:100%;height:auto}
+.dg-box{fill:#fff;stroke:currentColor;stroke-width:1.3;opacity:.92}
+.dg-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.7}
+.dg-muted{fill:var(--soft2);stroke:currentColor;stroke-width:1;stroke-dasharray:4 3;opacity:.7}
+.dg-t{font-family:Figtree,sans-serif;font-size:13px;fill:var(--ink)}
+.dg-t-accent{fill:var(--accent)}
+.dg-sub{font-size:11.5px;fill:var(--muted);font-weight:400}
+.dg-line{stroke:currentColor;stroke-width:1.4;fill:none;opacity:.75}
+.dg-lbl{font-family:Figtree,sans-serif;font-size:11px;fill:var(--muted);font-weight:600}
+.dgfig figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* steps */
+h3.sec{font-size:12.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:22px 0 10px;font-weight:700}
 ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
-ol.steps li{counter-increment:s;position:relative;padding:15px 0 15px 46px;border-bottom:1px solid var(--line)}
+ol.steps li{counter-increment:s;position:relative;padding:13px 0 13px 42px;border-bottom:1px solid var(--line)}
 ol.steps li:last-child{border-bottom:0}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:15px;width:29px;height:29px;border-radius:50%;background:var(--soft2);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:27px;height:27px;border-radius:50%;background:var(--soft2);color:var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:700}
 ol.steps li.done::before{background:var(--accent);color:#fff;content:"✓"}
 ol.steps li.done .st{text-decoration:line-through;color:var(--muted)}
-.st{font-weight:600;color:var(--ink);font-size:15px;display:block;margin-bottom:4px;cursor:pointer}
-.sd{font-size:13.5px;color:var(--body);line-height:1.6}
-.sl{display:inline-block;margin-top:7px;font-size:13px;background:var(--accent-soft);padding:5px 11px;border-radius:7px;font-weight:600}
-.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-left:7px;vertical-align:2px}
-.tag.v{background:var(--accent-soft);color:var(--accent)}
-.tag.t{background:#EDE9F7;color:#5B3FA8}
-.tag.x{background:var(--warn-soft);color:var(--warn)}
+.st{font-weight:600;color:var(--ink);font-size:14.5px;display:block;margin-bottom:3px;cursor:pointer}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.dot.v{background:var(--accent)} .dot.t{background:var(--vid)} .dot.x{background:var(--warn)}
+.confirm{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-left:7px;vertical-align:2px;background:var(--warn-soft);color:var(--warn)}
+.sd{font-size:13px;color:var(--body);line-height:1.55}
+.sl{display:inline-block;margin-top:6px;font-size:12.5px;background:var(--accent-soft);padding:5px 11px;border-radius:7px;font-weight:600}
 
-details.disc{border:1.5px solid var(--line);border-radius:11px;margin-bottom:16px;background:#fff;overflow:hidden}
-details.disc summary{cursor:pointer;padding:13px 16px;font-weight:700;color:var(--ink);font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+/* disclosure */
+details.disc{border:1.5px solid var(--line);border-radius:11px;margin-bottom:14px;background:#fff;overflow:hidden}
+details.disc summary{cursor:pointer;padding:12px 15px;font-weight:700;color:var(--ink);font-size:13.5px;list-style:none;display:flex;align-items:center;gap:8px}
 details.disc summary::-webkit-details-marker{display:none}
 details.disc summary::before{content:"▸";color:var(--accent);font-size:13px;transition:.15s}
 details.disc[open] summary::before{transform:rotate(90deg)}
 details.disc summary:hover{background:var(--soft)}
-.discbd{padding:4px 16px 16px;border-top:1px solid var(--line)}
-.scen{padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.55}
+details.disc summary .cnt{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.discbd{padding:2px 15px 14px;border-top:1px solid var(--line)}
+.scen{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.5}
 .scen:last-of-type{border-bottom:0}
-.scen b{display:block;color:var(--ink);margin-bottom:3px;font-weight:700}
-ul.xtra{margin:12px 0 0;padding-left:19px;font-size:13px;color:var(--body);line-height:1.6}
-ul.xtra li{margin-bottom:5px}
-h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:26px 0 11px;font-weight:700}
-h3.sec:first-child{margin-top:0}
+.scen b{display:block;color:var(--ink);margin-bottom:2px;font-weight:700}
+ul.xtra{margin:11px 0 0;padding-left:18px;font-size:12.5px;color:var(--body);line-height:1.6}
+ul.xtra li{margin-bottom:4px}
 
-/* ---------- toolbar ---------- */
-.bar{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+/* toolbar */
+.bar{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.13s}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.pri:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .prog{margin-left:auto;font-size:13px;color:var(--muted);align-self:center;font-weight:600}
-
-.empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:14.5px}
-footer{text-align:center;font-size:12.5px;color:var(--muted);padding:26px 20px 0}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:13px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
+.empty{text-align:center;padding:36px 20px;color:var(--muted);font-size:14.5px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:24px 20px 0}
 
 @media print{
   body{background:#fff}
-  #gate,header.top,.bar,.searchrow,#step1,#step2,#step3,footer{display:none!important}
-  .stepblock{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
-  #result{display:block!important}
-  ol.steps li{page-break-inside:avoid}
+  #gate,header.top,.bar,.searchrow,#step1,footer,.toggle{display:none!important}
+  .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
   details.disc .discbd{display:block!important}
-  details.disc{page-break-inside:avoid}
+  details.disc,ol.steps li,.dgfig{page-break-inside:avoid}
   a{color:#000}
   .sl::after{content:" (" attr(href) ")";font-weight:400;font-size:11px}
 }
@@ -155,7 +161,6 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:26px 20px 0
 </head>
 <body>
 
-<!-- ============ PASSWORD GATE ============ -->
 <div id="gate">
   <div class="box">
     <h2>Credentialing Hub</h2>
@@ -166,23 +171,17 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:26px 20px 0
   </div>
 </div>
 
-<!-- ============ APP ============ -->
 <div id="app" style="display:none">
-
 <header class="top">
   <div class="wrap">
-    <div class="brandrow">
-      <h1>Credentialing Hub</h1>
-      <span class="pill">Internal use</span>
-    </div>
-    <div class="sub">Pick a state, pick a payer, and get the exact route — which portal, what to submit, and what goes wrong. Built for a telehealth group running three entities across five payer contracts.</div>
+    <div class="brandrow"><h1>Credentialing Hub</h1><span class="pill">Internal use</span></div>
+    <div class="sub">Pick a state. See where to go for all five payers at once. Click one for the full route.</div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <!-- STEP 1 -->
-  <section class="stepblock" id="step1">
+  <section class="card" id="step1">
     <div class="hd"><div class="stepnum">1</div><h2>Pick a state</h2><div class="hdnote" id="s1note">Where is the clinician licensed?</div></div>
     <div class="bd">
       <div class="searchrow"><input id="sfilter" placeholder="Type a state name or code — e.g. Texas or TX"></div>
@@ -190,261 +189,224 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:26px 20px 0
     </div>
   </section>
 
-  <!-- STEP 2 -->
-  <section class="stepblock" id="step2">
-    <div class="hd"><div class="stepnum">2</div><h2>Pick a payer</h2><div class="hdnote">Five contracts</div></div>
-    <div class="bd"><div class="pgrid" id="pgrid"></div></div>
+  <section class="card" id="board" style="display:none">
+    <div class="hd"><div class="stepnum">2</div><h2 id="boardTitle">Where to go</h2><div class="hdnote">Click a payer for the full route</div></div>
+    <div class="bd">
+      <div class="facts" id="facts"></div>
+      <div class="board" id="pboard"></div>
+    </div>
   </section>
 
-  <!-- STEP 3 -->
-  <section class="stepblock" id="step3">
-    <div class="hd"><div class="stepnum">3</div><h2>Which situation is this?</h2><div class="hdnote">This changes the steps a lot</div></div>
-    <div class="bd"><div class="tgrid" id="tgrid"></div></div>
-  </section>
-
-  <!-- RESULT -->
-  <section class="stepblock" id="result">
-    <div class="hd"><div class="stepnum">✓</div><h2 id="rtitle">Your route</h2><div class="hdnote prog" id="prog"></div></div>
+  <section class="card" id="result" style="display:none">
+    <div class="hd"><div class="stepnum">3</div><h2 id="rtitle">Route</h2><div class="hdnote prog" id="prog"></div></div>
     <div class="bd" id="rbody"></div>
   </section>
 
-  <div class="empty" id="empty">Choose a state, a payer and a situation to see the route.</div>
+  <div class="empty" id="empty">Pick a state to begin.</div>
 
-  <footer>
-    Reference tool, not legal or billing advice. Payer processes change — the <b>Confirm</b> items especially.<br>
-    Last reviewed December 2026.
-  </footer>
+  <footer>Reference tool, not legal or billing advice. Payer processes change — the <b>Confirm</b> items especially.<br>Last reviewed December 2026.</footer>
 </div>
 </div>
 
 <script src="data.js"></script>
+<script src="diagrams.js"></script>
 <script>
 /* ---------------- gate ---------------- */
 const PW = "Lauren69!";
-const gate = document.getElementById('gate'), app = document.getElementById('app');
+const gate=document.getElementById('gate'), app=document.getElementById('app');
 function unlock(){ gate.style.display='none'; app.style.display='block'; }
-/* sessionStorage can be unavailable (private mode, data: URLs) — never let that block the gate */
-function remember(v){ try{ sessionStorage.setItem('ch_ok', v); }catch(e){} }
-function remembered(){ try{ return sessionStorage.getItem('ch_ok')==='1'; }catch(e){ return false; } }
+function remember(v){ try{ sessionStorage.setItem('ch_ok',v);}catch(e){} }
+function remembered(){ try{ return sessionStorage.getItem('ch_ok')==='1';}catch(e){ return false; } }
 if (remembered()) unlock();
 function tryPw(){
-  if (document.getElementById('pw').value === PW){ remember('1'); unlock(); }
-  else { document.getElementById('gateErr').textContent = 'Not quite — try again.'; document.getElementById('pw').select(); }
+  if(document.getElementById('pw').value===PW){ remember('1'); unlock(); }
+  else { document.getElementById('gateErr').textContent='Not quite — try again.'; document.getElementById('pw').select(); }
 }
-document.getElementById('go').onclick = tryPw;
-document.getElementById('pw').addEventListener('keydown', e => { if(e.key==='Enter') tryPw(); });
+document.getElementById('go').onclick=tryPw;
+document.getElementById('pw').addEventListener('keydown',e=>{ if(e.key==='Enter') tryPw(); });
 
 /* ---------------- state ---------------- */
-let sel = { state:null, payer:null, track:null };
-let doneSet = new Set();
+let sel={ state:null, payer:null, track:'add' };
+let doneSet=new Set();
+const TAGTEXT={ v:'Verified', t:'From our videos', x:'Confirm' };
 
-/* ---------------- step 1: states ---------------- */
-const sgrid = document.getElementById('sgrid');
+/* ---------------- step 1 ---------------- */
+const sgrid=document.getElementById('sgrid');
 function renderStates(filter=''){
-  const f = filter.trim().toLowerCase();
-  sgrid.innerHTML = '';
+  const f=filter.trim().toLowerCase();
+  sgrid.innerHTML='';
   Object.keys(STATES).sort().forEach(code=>{
-    const s = STATES[code];
-    if (f && !s.n.toLowerCase().includes(f) && !code.toLowerCase().includes(f)) return;
-    const d = document.createElement('div');
-    d.className = 'scard' + (sel.state===code?' on':'');
-    d.innerHTML = `<div class="emo">${s.e}</div><div class="ab">${code}</div><div class="nm">${s.n}</div>`;
-    d.onclick = ()=>{ sel.state=code; doneSet.clear(); renderStates(document.getElementById('sfilter').value); renderPayers(); renderTracks(); renderResult();
-      document.getElementById('s1note').textContent = `${s.e} ${s.n} — covered by ${entityFor(code).short}`;
-      document.getElementById('step2').scrollIntoView({behavior:'smooth',block:'start'}); };
+    const s=STATES[code];
+    if(f && !s.n.toLowerCase().includes(f) && !code.toLowerCase().includes(f)) return;
+    const d=document.createElement('div');
+    d.className='scard'+(sel.state===code?' on':'');
+    d.innerHTML=`<div class="emo">${s.e}</div><div class="ab">${code}</div><div class="nm">${s.n}</div>`;
+    d.onclick=()=>{ sel.state=code; sel.payer=null; doneSet.clear();
+      renderStates(document.getElementById('sfilter').value); renderBoard(); renderResult();
+      document.getElementById('s1note').textContent=`${s.e} ${s.n} — ${entityFor(code).short}`;
+      document.getElementById('board').scrollIntoView({behavior:'smooth',block:'start'}); };
     sgrid.appendChild(d);
   });
-  if (!sgrid.children.length) sgrid.innerHTML = '<div class="empty">No state matches that.</div>';
+  if(!sgrid.children.length) sgrid.innerHTML='<div class="empty">No state matches that.</div>';
 }
-document.getElementById('sfilter').addEventListener('input', e=>renderStates(e.target.value));
+document.getElementById('sfilter').addEventListener('input',e=>renderStates(e.target.value));
 
-/* ---------------- step 2: payers ---------------- */
-const pgrid = document.getElementById('pgrid');
-function renderPayers(){
-  pgrid.innerHTML='';
+/* ---------------- step 2: the board ---------------- */
+function renderBoard(){
+  const b=document.getElementById('board'), empty=document.getElementById('empty');
+  if(!sel.state){ b.style.display='none'; empty.style.display='block'; return; }
+  b.style.display='block'; empty.style.display='none';
+  const S=STATES[sel.state], ent=entityFor(sel.state), ca=credAppFor(sel.state);
+  document.getElementById('boardTitle').textContent=`${S.e} ${S.n} — where to go`;
+
+  let f=`<div class="fact"><b>Entity</b><span>${ent.name}</span></div>
+         <div class="fact"><b>Medicare contractor</b><span>${MACS[S.mac].name} · ${S.jur}</span></div>
+         <div class="fact"><b>Blue plan</b><span>${S.bcbs}</span></div>`;
+  if(ca) f+=`<div class="fact"><b>Credentialing form</b><span>${ca.label}</span></div>`;
+  document.getElementById('facts').innerHTML=f;
+
+  let h='';
   Object.keys(PAYERS).forEach(k=>{
-    const p = PAYERS[k];
-    let route = p.route;
-    if (k==='uhc' && sel.state) route = STATES[sel.state].uhc==='certify' ? 'CertifyOS state — but check the virtual-only rule' : 'Onboard Pro';
-    if (k==='anthem' && sel.state) route = STATES[sel.state].anthem ? 'Availity Essentials (Anthem state)' : STATES[sel.state].bcbs;
-    if (k==='medicare' && sel.state) route = MACS[STATES[sel.state].mac].name + ' · ' + STATES[sel.state].jur;
-    const d = document.createElement('div');
-    d.className='pcard'+(sel.payer===k?' on':'');
-    d.innerHTML = `<div class="logo" style="background:${p.color}">${p.initials}</div>
-      <div class="pn">${p.name}</div><div class="pr">${route}</div>`;
-    d.onclick = ()=>{ sel.payer=k; doneSet.clear(); renderPayers(); renderTracks(); renderResult();
-      document.getElementById('step3').scrollIntoView({behavior:'smooth',block:'start'}); };
-    pgrid.appendChild(d);
+    const p=PAYERS[k], pl=portalLine(sel.state,k);
+    const flag = (k==='medicare'&&S.note) || (k==='uhc'&&S.uhc==='certify') || (k==='anthem'&&(S.multiblue||!S.anthem));
+    h+=`<div class="pcard${sel.payer===k?' on':''}" data-k="${k}">
+      ${flag?'<span class="flagdot" title="Something to watch in this state">⚠️</span>':''}
+      <div class="logo" style="background:${p.color}">${p.initials}</div>
+      <div class="pn">${p.name}</div>
+      <div><div class="goto">Go to</div><div class="where">${pl.where}</div><div class="wsub">${pl.sub}</div></div>
+    </div>`;
   });
-}
-
-/* ---------------- step 3: track ---------------- */
-const tgrid = document.getElementById('tgrid');
-function renderTracks(){
-  const ent = sel.state ? entityFor(sel.state).short : 'the group';
-  const st  = sel.state ? STATES[sel.state].n : 'this state';
-  const opts = [
-    {k:'add', t:'Adding a clinician', d:`${ent} already has a contract in ${st}. You just need this clinician added to it.`},
-    {k:'new', t:'Brand new state', d:`${ent} has no contract in ${st} yet. You have to establish the group first, then add the clinician.`}
-  ];
-  tgrid.innerHTML='';
-  opts.forEach(o=>{
-    const d=document.createElement('div');
-    d.className='tcard'+(sel.track===o.k?' on':'');
-    d.innerHTML=`<div class="tt">${o.t}</div><div class="td">${o.d}</div>`;
-    d.onclick=()=>{ sel.track=o.k; doneSet.clear(); renderTracks(); renderResult();
+  document.getElementById('pboard').innerHTML=h;
+  document.querySelectorAll('#pboard .pcard').forEach(c=>{
+    c.onclick=()=>{ sel.payer=c.dataset.k; doneSet.clear(); renderBoard(); renderResult();
       document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'}); };
-    tgrid.appendChild(d);
   });
 }
 
-/* ---------------- result ---------------- */
-const TAGTEXT = { v:'Verified', t:'From our videos', x:'Confirm' };
-function stepHTML(s, i){
-  const done = doneSet.has(i) ? ' done' : '';
-  const link = s.link ? `<a class="sl" href="${s.link}" target="_blank" rel="noopener">${s.linkLabel||'Open'} ↗</a>` : '';
-  return `<li class="${done.trim()}" data-i="${i}">
-    <span class="st">${s.t}<span class="tag ${s.c}">${TAGTEXT[s.c]}</span></span>
-    <div class="sd">${s.d}</div>${link}</li>`;
+/* ---------------- step 3: the route ---------------- */
+function stepHTML(s,i){
+  const done=doneSet.has(i)?'done':'';
+  const link=s.link?`<a class="sl" href="${s.link}" target="_blank" rel="noopener">${s.linkLabel||'Open'} ↗</a>`:'';
+  const mark=s.c==='x'?'<span class="confirm">Confirm</span>'
+    :`<span class="dot ${s.c}" title="${TAGTEXT[s.c]}"></span>`;
+  const title=s.c==='x'?`${s.t}${mark}`:`${mark}${s.t}`;
+  return `<li class="${done}" data-i="${i}"><span class="st">${title}</span><div class="sd">${s.d}</div>${link}</li>`;
 }
 function renderResult(){
-  const r = document.getElementById('result'), empty = document.getElementById('empty');
-  if (!(sel.state && sel.payer && sel.track)) { r.style.display='none'; empty.style.display='block'; return; }
-  r.style.display='block'; empty.style.display='none';
+  const r=document.getElementById('result');
+  if(!(sel.state&&sel.payer)){ r.style.display='none'; return; }
+  r.style.display='block';
+  const S=STATES[sel.state], P=PAYERS[sel.payer], ent=entityFor(sel.state);
+  const plan=buildPlan(sel.state,sel.payer,sel.track);
+  document.getElementById('rtitle').textContent=`${S.e} ${S.n} · ${P.short}`;
 
-  const S = STATES[sel.state], P = PAYERS[sel.payer], ent = entityFor(sel.state), mac = MACS[S.mac];
-  const plan = buildPlan(sel.state, sel.payer, sel.track);
+  let html='';
+  html+=`<div class="toggle">
+    <button class="${sel.track==='add'?'on':''}" data-t="add">Adding a clinician</button>
+    <button class="${sel.track==='new'?'on':''}" data-t="new">Brand new state</button>
+  </div>`;
 
-  document.getElementById('rtitle').textContent =
-    `${S.e} ${S.n} · ${P.short} · ${sel.track==='new'?'Brand new state':'Adding a clinician'}`;
+  html+=routeMap(sel.state,sel.payer,sel.track);
 
-  let html = '';
-
-  /* context chips */
-  html += `<div class="ctx">
-    <div class="chip"><b>Entity to use</b><span>${ent.name}</span></div>
-    <div class="chip"><b>Covers</b><span>${ent.covers}</span></div>`;
-  if (sel.payer==='medicare') html += `<div class="chip"><b>MAC</b><span>${mac.name} (${S.jur})</span></div>`;
-  if (sel.payer==='anthem')   html += `<div class="chip"><b>Blue plan</b><span>${S.bcbs}</span></div>`;
-  if (sel.payer==='uhc')      html += `<div class="chip"><b>Platform</b><span>${S.uhc==='certify'?'CertifyOS state':'Onboard Pro'}</span></div>`;
-  html += `</div>`;
-
-  /* state warning */
-  if (S.note){
-    const stop = S.note.startsWith('KNOWN BLOCKER');
-    const solved = /^KNOWN BLOCKER,\s*NOW ANSWERABLE/.test(S.note);
-    const body = S.note.replace(/^KNOWN BLOCKER(,\s*NOW ANSWERABLE)?\s*—\s*/,'');
-    const head = solved ? 'Known blocker here — and the documented way through'
-               : stop   ? 'Known blocker in this state'
-                        : 'Watch out in this state';
-    html += `<div class="callout ${stop?'stop':''}"><b>${head}</b>${body}</div>`;
+  if(S.note && (sel.payer==='medicare'||sel.payer==='anthem')){
+    const stop=S.note.startsWith('KNOWN BLOCKER');
+    const solved=/^KNOWN BLOCKER,\s*NOW ANSWERABLE/.test(S.note);
+    const body=S.note.replace(/^KNOWN BLOCKER(,\s*NOW ANSWERABLE)?\s*—\s*/,'');
+    const head=solved?'Known blocker here — and the documented way through':stop?'Known blocker in this state':'Watch out in this state';
+    html+=`<div class="callout ${stop?'stop':''}"><b>${head}</b>${body}</div>`;
+  }
+  if(sel.payer==='uhc'&&S.uhc==='certify'){
+    html+=`<div class="callout info"><b>Two rules collide here</b>${S.n} normally routes to CertifyOS, but virtual-only and multistate providers use Onboard Pro regardless of location. A telehealth group is usually both — confirm before filing.</div>`;
+  }
+  if(sel.payer==='medicare'){
+    html+=`<details class="disc"><summary>Telehealth: which scenario is this clinician in?<span class="cnt">4 scenarios — the forms differ</span></summary><div class="discbd">`;
+    html+=`<div class="scen"><b>${TELEHEALTH.headline}</b>${TELEHEALTH.body}</div>`;
+    TELEHEALTH.scenarios.forEach(s=>{ html+=`<div class="scen"><b>${s.t}</b>${s.d}</div>`; });
+    html+=`<ul class="xtra">`; TELEHEALTH.extras.forEach(x=>html+=`<li>${x}</li>`); html+=`</ul></div></details>`;
   }
 
-  /* Medicare telehealth rules — the thing that decides whether this state is needed at all */
-  if (sel.payer==='medicare'){
-    html += `<div class="callout info"><b>${TELEHEALTH.headline}</b>${TELEHEALTH.body}
-      <a class="sl" href="${TELEHEALTH.link}" target="_blank" rel="noopener">${TELEHEALTH.linkLabel} ↗</a></div>`;
-    html += `<details class="disc"><summary>Which telehealth scenario is this clinician in? — the forms differ</summary><div class="discbd">`;
-    TELEHEALTH.scenarios.forEach(s=>{ html += `<div class="scen"><b>${s.t}</b>${s.d}</div>`; });
-    html += `<ul class="xtra">`;
-    TELEHEALTH.extras.forEach(x=>{ html += `<li>${x}</li>`; });
-    html += `</ul></div></details>`;
-  }
+  html+=`<details class="disc"><summary>Before you start<span class="cnt">${PREREQS.length} items — same every time</span></summary><div class="discbd"><ol class="steps">`;
+  PREREQS.forEach((s,i)=>html+=stepHTML(s,'p'+i));
+  html+=`</ol></div></details>`;
 
-  /* UHC virtual-only note */
-  if (sel.payer==='uhc' && S.uhc==='certify'){
-    html += `<div class="callout info"><b>Two rules collide here — read this one</b>
-      ${S.n} normally routes to CertifyOS, but virtual-only and multistate providers use Onboard Pro regardless of location. A telehealth group is usually both. Confirm with UnitedHealthcare which applies before filing, so you do not submit in the wrong system.</div>`;
-  }
+  html+=`<h3 class="sec">The route — ${P.name} in ${S.n}</h3><ol class="steps">`;
+  plan.forEach((s,i)=>html+=stepHTML(s,'m'+i));
+  html+=`</ol>`;
 
-  /* prereqs */
-  html += `<h3 class="sec">Before you start — have these in hand</h3><ol class="steps" id="prelist">`;
-  PREREQS.forEach((s,i)=> html += stepHTML(s, 'p'+i));
-  html += `</ol>`;
-
-  /* steps */
-  html += `<h3 class="sec">The route — ${P.name} in ${S.n}</h3><ol class="steps" id="mainlist">`;
-  plan.forEach((s,i)=> html += stepHTML(s, 'm'+i));
-  html += `</ol>`;
-
-  /* toolbar */
-  html += `<div class="bar">
+  html+=`<div class="bar">
     <button class="btn pri" onclick="window.print()">Save as PDF / Print</button>
     <button class="btn" onclick="copyPlan(this)">Copy checklist</button>
     <button class="btn" onclick="downloadMd()">Download .md</button>
     <button class="btn" onclick="resetDone()">Clear ticks</button>
-    <span class="prog" id="progtxt"></span>
-  </div>
+    <span class="prog" id="progtxt"></span></div>
   <div class="legend">
-    <span><b style="color:var(--accent)">Verified</b> — checked against the payer's own site or CMS</span>
-    <span><b style="color:#5B3FA8">From our videos</b> — taken from the team's own walkthroughs</span>
-    <span><b style="color:var(--warn)">Confirm</b> — general process, check with the payer</span>
+    <span><span class="dot v"></span>Checked against the payer's own site or CMS</span>
+    <span><span class="dot t"></span>From the team's own walkthroughs</span>
+    <span><span class="confirm">Confirm</span>Check with the payer before relying on it</span>
   </div>`;
 
-  document.getElementById('rbody').innerHTML = html;
+  document.getElementById('rbody').innerHTML=html;
 
-  /* tick handlers */
+  document.querySelectorAll('#rbody .toggle button').forEach(b=>{
+    b.onclick=()=>{ sel.track=b.dataset.t; doneSet.clear(); renderResult(); };
+  });
   document.querySelectorAll('#rbody ol.steps li').forEach(li=>{
-    li.querySelector('.st').onclick = ()=>{
-      const i = li.dataset.i;
-      if (doneSet.has(i)) doneSet.delete(i); else doneSet.add(i);
-      li.classList.toggle('done');
-      updateProg();
+    li.querySelector('.st').onclick=()=>{
+      const i=li.dataset.i;
+      if(doneSet.has(i)) doneSet.delete(i); else doneSet.add(i);
+      li.classList.toggle('done'); updateProg();
     };
   });
   updateProg();
 }
 function updateProg(){
-  const el = document.getElementById('progtxt'); if(!el) return;
-  const total = document.querySelectorAll('#rbody ol.steps li').length;
-  el.textContent = `${doneSet.size} of ${total} done`;
-  document.getElementById('prog').textContent = `${doneSet.size}/${total}`;
+  const el=document.getElementById('progtxt'); if(!el) return;
+  const total=document.querySelectorAll('#rbody ol.steps li').length;
+  el.textContent=`${doneSet.size} of ${total} done`;
+  document.getElementById('prog').textContent=`${doneSet.size}/${total}`;
 }
 function resetDone(){ doneSet.clear(); renderResult(); }
 
 /* ---------------- export ---------------- */
-/* steps may carry light HTML for on-screen emphasis — strip it for text exports */
 function plain(s){ return String(s).replace(/<[^>]+>/g,''); }
 function planText(){
-  const S=STATES[sel.state], P=PAYERS[sel.payer], ent=entityFor(sel.state), mac=MACS[S.mac];
+  const S=STATES[sel.state],P=PAYERS[sel.payer],ent=entityFor(sel.state),mac=MACS[S.mac],pl=portalLine(sel.state,sel.payer);
   const L=[];
   L.push(`# ${S.n} · ${P.name} · ${sel.track==='new'?'Brand new state':'Adding a clinician'}`,'');
+  L.push(`GO TO: ${pl.where}${pl.sub?' — '+pl.sub:''}${pl.url?'  '+pl.url:''}`,'');
   L.push(`Entity: ${ent.name}  (covers ${ent.covers.charAt(0).toLowerCase()+ent.covers.slice(1)})`);
   if(sel.payer==='medicare') L.push(`MAC: ${mac.name} (${S.jur}) — ${mac.url}`);
-  if(sel.payer==='anthem')   L.push(`Blue plan: ${S.bcbs}`);
-  if(sel.payer==='uhc')      L.push(`Platform: ${S.uhc==='certify'?'CertifyOS state (check virtual-only rule)':'Onboard Pro'}`);
+  if(sel.payer==='anthem') L.push(`Blue plan: ${S.bcbs}`);
+  const ca=credAppFor(sel.state); if(ca&&sel.payer!=='medicare') L.push(`State form: ${ca.label}`);
   if(S.note) L.push('', `! ${plain(S.note)}`);
   if(sel.payer==='medicare'){
-    L.push('', `## ${TELEHEALTH.headline}`, '', plain(TELEHEALTH.body), '', `${TELEHEALTH.linkLabel}: ${TELEHEALTH.link}`, '', '### Which scenario applies', '');
+    L.push('', `## ${TELEHEALTH.headline}`,'',plain(TELEHEALTH.body),'',`${TELEHEALTH.linkLabel}: ${TELEHEALTH.link}`,'','### Which scenario applies','');
     TELEHEALTH.scenarios.forEach(s=>{ L.push(`- ${plain(s.t)}`); L.push(`      ${plain(s.d)}`); });
-    L.push('', '### Also worth knowing', '');
+    L.push('','### Also worth knowing','');
     TELEHEALTH.extras.forEach(x=>L.push(`- ${plain(x)}`));
   }
   L.push('','## Before you start','');
   PREREQS.forEach((s,i)=>{ L.push(`- [${doneSet.has('p'+i)?'x':' '}] ${plain(s.t)}  [${TAGTEXT[s.c]}]`); L.push(`      ${plain(s.d)}`); if(s.link) L.push(`      ${s.linkLabel}: ${s.link}`); });
-  L.push('', '## The route','');
+  L.push('','## The route','');
   buildPlan(sel.state,sel.payer,sel.track).forEach((s,i)=>{ L.push(`- [${doneSet.has('m'+i)?'x':' '}] ${i+1}. ${plain(s.t)}  [${TAGTEXT[s.c]}]`); L.push(`      ${plain(s.d)}`); if(s.link) L.push(`      ${s.linkLabel}: ${s.link}`); });
-  L.push('', `Generated ${new Date().toLocaleDateString()} · Credentialing Hub`);
+  L.push('',`Generated ${new Date().toLocaleDateString()} · Credentialing Hub`);
   return L.join('\n');
 }
 function copyPlan(btn){
-  const o = btn.textContent;
-  const flash = msg => { btn.textContent = msg; setTimeout(()=>btn.textContent=o, 1500); };
-  const text = planText();
-  if (navigator.clipboard && window.isSecureContext){
+  const o=btn.textContent, flash=m=>{ btn.textContent=m; setTimeout(()=>btn.textContent=o,1500); };
+  const text=planText();
+  if(navigator.clipboard&&window.isSecureContext){
     navigator.clipboard.writeText(text).then(()=>flash('Copied ✓')).catch(()=>fallbackCopy(text,flash));
-  } else fallbackCopy(text, flash);
+  } else fallbackCopy(text,flash);
 }
-function fallbackCopy(text, flash){
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+function fallbackCopy(text,flash){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
   document.body.appendChild(ta); ta.select();
-  let ok=false; try{ ok = document.execCommand('copy'); }catch(e){}
-  document.body.removeChild(ta);
-  flash(ok ? 'Copied ✓' : 'Press ⌘C');
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); flash(ok?'Copied ✓':'Press ⌘C');
 }
 function downloadMd(){
-  const S=STATES[sel.state];
   const blob=new Blob([planText()],{type:'text/markdown'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -452,8 +414,7 @@ function downloadMd(){
   a.click(); URL.revokeObjectURL(a.href);
 }
 
-/* ---------------- boot ---------------- */
-renderStates(); renderPayers(); renderTracks();
+renderStates();
 </script>
 </body>
 </html>

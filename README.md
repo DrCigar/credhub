@@ -3,9 +3,13 @@
 A one-stop reference for credentialing clinicians across states and payers for a
 telehealth medical group running three entities and five payer contracts.
 
-Pick a **state** → pick a **payer** → pick the **situation**, and you get the exact
-route: which portal, what to submit, what to have ready, and the things that
-commonly go wrong.
+**Pick a state** and you immediately see where to go for all five payers at
+once — the portal, in one line, per payer. **Click a payer** for the full route:
+a route map showing the shape of the process, then the steps.
+
+The detail is there when you want it and folded away when you don't. Prereqs and
+the telehealth scenarios sit behind disclosures, because they're the same every
+time and don't need re-reading.
 
 ## What's in it
 
@@ -25,8 +29,12 @@ commonly go wrong.
 - **State-mandated credentialing applications** — the states that designate CAQH
   by law, the ones that mandate their own form, and Washington's move off
   ProviderSource.
+- **Route maps** — a hand-drawn SVG per payer showing the actual shape of the
+  process. Medicare's branches, because the thing people get wrong is that the
+  group track and the clinician track must *both* exist before benefits can be
+  reassigned. The commercial payers are linear pipelines.
 - **Export** — print/save as PDF, copy the checklist, or download it as Markdown.
-  Ticked items are preserved in the export.
+  The export leads with "GO TO" and preserves ticked items.
 
 ## Confidence tags
 
@@ -79,6 +87,11 @@ Everything lives in `data.js`:
 - `ENTITIES` / `entityFor()` — the three-entity routing rule.
 - `MACS` — contractor names and portal URLs.
 - `PREREQS` — the universal "before you start" list.
+- `TELEHEALTH` — the Medicare telehealth scenarios.
+- `STATE_CRED_APP` — states that mandate a particular credentialing form.
+
+`diagrams.js` holds the route maps (`routeMap`) and the one-line portal answers
+(`portalLine`). The diagrams are hand-authored inline SVG — no library.
 - `medicareSteps` / `aetnaSteps` / `cignaSteps` / `uhcSteps` / `anthemSteps` —
   the per-payer routes. Each returns an array of
   `{ t: title, d: detail, c: confidence, link, linkLabel }`.
