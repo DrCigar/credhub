@@ -11,6 +11,9 @@ The detail is there when you want it and folded away when you don't. Prereqs and
 the telehealth scenarios sit behind disclosures, because they're the same every
 time and don't need re-reading.
 
+The second tab, **Clinician tracker**, turns that lookup into a work queue: one
+clinician, every state they're licensed in, every payer, in a single grid.
+
 ## What's in it
 
 - **51 states + DC**, each mapped to its Medicare Administrative Contractor (MAC)
@@ -33,8 +36,36 @@ time and don't need re-reading.
   process. Medicare's branches, because the thing people get wrong is that the
   group track and the clinician track must *both* exist before benefits can be
   reassigned. The commercial payers are linear pipelines.
+- **Clinician tracker** — a state × payer grid per clinician. Click a cell to move
+  it through Not started → In progress → Submitted → Approved → Blocked → Not
+  needed. Click a state to jump straight to its route.
 - **Export** — print/save as PDF, copy the checklist, or download it as Markdown.
-  The export leads with "GO TO" and preserves ticked items.
+  The export leads with "GO TO" and preserves ticked items. The tracker exports
+  CSV (one row per state × payer, with the portal and status) for pasting into a
+  spreadsheet.
+
+## The home-state rule
+
+The tracker asks for a clinician's **home state** — where they physically sit —
+and it matters more than it looks. Medicare enrollment follows where the
+clinician or the group is physically located, not where the patient lives. So for
+every state a clinician is licensed in but doesn't sit in, the Medicare cell is
+flagged with a dashed border and a **?**: that enrollment is probably
+unnecessary, and worth confirming before any work goes into it.
+
+On a 50-state roster that's the difference between a handful of Medicare
+enrollments and dozens of them.
+
+## Where the tracker data lives
+
+In `localStorage`, in that one browser. It is never uploaded, and it is not in
+this repo. That also means:
+
+- Clearing site data wipes it. Use **Back up (JSON)** first.
+- It doesn't follow you between machines or browsers — move it with Back up and
+  **Restore**.
+- Keep it to names, NPIs (which are public, from the NPPES registry) and status.
+  No patient data, no SSNs, no credentials.
 
 ## Confidence tags
 
@@ -89,6 +120,10 @@ Everything lives in `data.js`:
 - `PREREQS` — the universal "before you start" list.
 - `TELEHEALTH` — the Medicare telehealth scenarios.
 - `STATE_CRED_APP` — states that mandate a particular credentialing form.
+
+`tracker.js` holds the clinician tracker — the roster model, the grid, and the
+CSV/JSON exports. `ROSTER_KEY` names the localStorage key; `STATUSES` and `CYCLE`
+define the cell states and the order clicking moves through them.
 
 `diagrams.js` holds the route maps (`routeMap`) and the one-line portal answers
 (`portalLine`). The diagrams are hand-authored inline SVG — no library.
