@@ -1,0 +1,92 @@
+# Credentialing Hub
+
+A one-stop reference for credentialing clinicians across states and payers for a
+telehealth medical group running three entities and five payer contracts.
+
+Pick a **state** → pick a **payer** → pick the **situation**, and you get the exact
+route: which portal, what to submit, what to have ready, and the things that
+commonly go wrong.
+
+## What's in it
+
+- **51 states + DC**, each mapped to its Medicare Administrative Contractor (MAC)
+  and jurisdiction, its Blue Cross Blue Shield plan, and its UnitedHealthcare
+  onboarding platform.
+- **Five payers**: Medicare, Aetna, Cigna, UnitedHealthcare, Anthem/BCBS.
+- **Two tracks per combination**: adding a clinician to an existing group
+  contract, versus standing a brand new state up from scratch.
+- **Entity routing** — California work goes to MG of California, New Jersey and
+  New York to MG of New Jersey, everything else to MG PA.
+- **State-specific blockers**, including the Nevada physical-location problem and
+  the states where Medicare or BCBS is split between multiple contractors.
+- **Medicare telehealth enrollment rules** — the four scenarios, which form each
+  one needs, and the rule that decides whether a new state enrollment is needed
+  at all.
+- **State-mandated credentialing applications** — the states that designate CAQH
+  by law, the ones that mandate their own form, and Washington's move off
+  ProviderSource.
+- **Export** — print/save as PDF, copy the checklist, or download it as Markdown.
+  Ticked items are preserved in the export.
+
+## Confidence tags
+
+Every step carries a tag so you know how much weight to put on it:
+
+| Tag | Meaning |
+|---|---|
+| **Verified** | Checked against the payer's own site or CMS. A link is included. |
+| **From our videos** | Taken from the team's own walkthroughs and the credentialing voice note. |
+| **Confirm** | General process. Verify with the payer before relying on it. |
+
+The tags exist because payer processes genuinely conflict between sources —
+several third-party guides contradict the payers' own pages. Where that happened,
+the payer's own page won and the step is tagged Verified; where no authoritative
+source existed, the step is tagged Confirm rather than guessed at.
+
+## Running it locally
+
+It's static. Any web server works:
+
+```bash
+python3 -m http.server 4178 --directory credentialing-hub
+```
+
+Then open http://localhost:4178.
+
+## Deploying to Vercel
+
+1. Push `index.html`, `data.js` and `vercel.json` to the **root** of a GitHub repo.
+2. In Vercel, import the repo. No build command, no framework preset — it's
+   static. Output directory is the repo root.
+3. Deploy.
+
+## About the password
+
+The gate is client-side. The password lives in `index.html` and anyone who views
+source can read it. It keeps out a casual passer-by; it is **not** real security,
+and this tool should not hold patient data or live credentials.
+
+If you need the page genuinely protected, use Vercel's own Password Protection
+(Project → Settings → Deployment Protection), which enforces the password at the
+edge before any HTML is served. Turn that on and you can delete the gate here.
+
+## Updating the data
+
+Everything lives in `data.js`:
+
+- `STATES` — one row per state: MAC, jurisdiction, Blue plan, UHC platform, and
+  an optional `note` that renders as a warning callout.
+- `ENTITIES` / `entityFor()` — the three-entity routing rule.
+- `MACS` — contractor names and portal URLs.
+- `PREREQS` — the universal "before you start" list.
+- `medicareSteps` / `aetnaSteps` / `cignaSteps` / `uhcSteps` / `anthemSteps` —
+  the per-payer routes. Each returns an array of
+  `{ t: title, d: detail, c: confidence, link, linkLabel }`.
+
+Adding a state-specific warning is a one-line change — add `note:` to that state.
+
+## Payer marks
+
+The payer tiles use each payer's brand colour with their initials rather than
+their actual logos, to avoid shipping trademarked artwork. If you'd rather have
+real logos, drop the SVGs in and swap the `.logo` div for an `<img>`.
